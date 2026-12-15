@@ -16,6 +16,14 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE / "src"))
 
+# Windows 中文控制台默认 GBK，直接打印 ✓/✗ 会抛 UnicodeEncodeError；
+# 这里统一改用 GBK 兼容符号（√ / ×）并加上兜底替换，保证重定向日志时不中断。
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(errors="replace")
+    except (AttributeError, ValueError):  # 非文本流 / 极旧版本 Python
+        pass
+
 
 def _timed(label: str, fn, *args, **kwargs):
     print(f"\n=== {label} ===")
@@ -67,7 +75,7 @@ def main(argv=None) -> None:
                  config.PROCESSED_DIR / "sessions.parquet",
                  config.ANALYTICS_JSON, config.DB_PATH,
                  config.METRICS_JSON, config.RECOMMEND_JSON):
-        print(f"  {'✓' if path.exists() else '✗'} {path.relative_to(BASE)}"
+        print(f"  {'√' if path.exists() else '×'} {path.relative_to(BASE)}"
               + (f"  ({path.stat().st_size / 1024:.0f} KB)" if path.exists() else ""))
 
     print(f"\n[run_all] 全流程耗时 {time.time() - t_all:.1f}s")

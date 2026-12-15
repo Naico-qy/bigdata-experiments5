@@ -230,7 +230,7 @@ def check_consistency() -> None:
     for label, key in pairs:
         left, right = a.get(key), s.get(key)
         diff = abs(float(left) - float(right))
-        flag = "✓" if diff <= max(1.0, abs(float(left)) * 0.01) else "⚠"
+        flag = "√" if diff <= max(1.0, abs(float(left)) * 0.01) else "!"
         print(f"  {flag} {label}: {left} vs {right}（差 {diff:.4g}）")
 
 
