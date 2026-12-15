@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}总览大屏 · WebInsight{% endblock %}
+
+{% block content %}
+{% if not has_data %}
+<div class="empty">
+  <h2>尚未生成分析数据</h2>
+  <p>请先在项目根目录执行：</p>
+  <p><code>python -m webinsight.log_generator</code><br>
+     <code>python -m webinsight.analytics</code></p>
+  <p>随后刷新本页即可看到大屏。</p>
+</div>
+{% else %}
+<div class="kpi-grid" id="kpi-grid"></div>
+
+<div class="grid">
+  <section class="panel col-8">
+    <div class="panel-head">
+      <h3>全站流量趋势</h3>
+      <span class="meta">PV / UV / 会话数 · 按天</span>
+    </div>
+    <div class="chart tall" id="chart-traffic"></div>
+  </section>
+
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>系统健康度</h3>
+      <span class="meta">请求成功率 / 响应耗时</span>
+    </div>
+    <div class="chart tall" id="chart-health"></div>
+    <div class="note" id="health-note"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>24 小时流量分布</h3>
+      <span class="meta">识别访问高峰，指导扩容与推送</span>
+    </div>
+    <div class="chart" id="chart-hourly"></div>
+  </section>
+
+  <section class="panel col-3">
+    <div class="panel-head">
+      <h3>终端设备</h3>
+      <span class="meta">请求占比</span>
+    </div>
+    <div class="chart" id="chart-devices"></div>
+  </section>
+
+  <section class="panel col-3">
+    <div class="panel-head">
+      <h3>流量来源</h3>
+      <span class="meta">Referer 归类</span>
+    </div>
+    <div class="chart" id="chart-ref-types"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>省份访问 TOP12</h3>
+      <span class="meta">基于 ip2region 离线归属地</span>
+    </div>
+    <div class="chart" id="chart-regions"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>热门页面 TOP10</h3>
+      <span class="meta">按 PV 排序</span>
+    </div>
+    <div class="chart" id="chart-top-pages"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>新老访客趋势</h3>
+      <span class="meta">会话口径：30 分钟不活跃切分</span>
+    </div>
+    <div class="chart" id="chart-visitors"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>城市访问 TOP10</h3>
+      <span class="meta">城市级下钻</span>
+    </div>
+    <div class="chart" id="chart-cities"></div>
+  </section>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if has_data %}
+<script src="{{ url_for('static', filename='js/overview.js') }}"></script>
+{% endif %}
+{% endblock %}

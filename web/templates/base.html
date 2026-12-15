@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}WebInsight 数据洞察大屏{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>WebInsight</h1>
+    <span>网站日志分析 · 个性化推荐</span>
+  </div>
+  <nav class="nav">
+    <a href="{{ url_for('page_overview') }}" class="{{ 'active' if page == 'overview' else '' }}">总览大屏</a>
+    <a href="{{ url_for('page_behavior') }}" class="{{ 'active' if page == 'behavior' else '' }}">行为与转化</a>
+    <a href="{{ url_for('page_content') }}" class="{{ 'active' if page == 'content' else '' }}">内容与来源</a>
+    <a href="{{ url_for('page_recommend') }}" class="{{ 'active' if page == 'recommend' else '' }}">个性化推荐</a>
+  </nav>
+  <div class="clock">
+    <strong id="clock">--:--:--</strong><br>
+    <span id="data-time">数据加载中…</span>
+  </div>
+</header>
+
+<main class="container">
+  {% block content %}{% endblock %}
+  <div class="footer">
+    WebInsight v1.0 · PySpark 作业 + 纯 Python 等价引擎双实现 · 数据口径：剔除静态资源与爬虫后的页面访问
+  </div>
+</main>
+
+<script src="{{ url_for('static', filename='vendor/echarts.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

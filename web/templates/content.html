@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}内容与来源 · WebInsight{% endblock %}
+
+{% block content %}
+{% if not has_data %}
+<div class="empty">
+  <h2>尚未生成分析数据</h2>
+  <p>请先执行 <code>python -m webinsight.analytics</code> 生成 <code>analytics.json</code>。</p>
+</div>
+{% else %}
+<div class="kpi-grid" id="content-kpis"></div>
+
+<div class="grid">
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>内容页访问构成</h3>
+      <span class="meta">按页面组 PV（已排除静态资源）</span>
+    </div>
+    <div class="chart tall" id="chart-groups"></div>
+  </section>
+
+  <section class="panel col-8">
+    <div class="panel-head">
+      <h3>内容页 PV TOP10</h3>
+      <span class="meta">PV 口径：状态码 &lt; 400 的页面请求</span>
+    </div>
+    <div class="chart tall" id="chart-content-pages"></div>
+  </section>
+
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>浏览器分布</h3>
+      <span class="meta">UA 解析主版本</span>
+    </div>
+    <div class="chart" id="chart-browsers"></div>
+  </section>
+
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>操作系统分布</h3>
+      <span class="meta">UA 解析，含移动端</span>
+    </div>
+    <div class="chart" id="chart-os"></div>
+  </section>
+
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>响应耗时分布</h3>
+      <span class="meta">分桶统计请求数</span>
+    </div>
+    <div class="chart" id="chart-response"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>慢请求页面 TOP10</h3>
+      <span class="meta">按平均响应时间排序</span>
+    </div>
+    <div class="table-wrap" id="table-slow"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>错误页面 TOP10</h3>
+      <span class="meta">4xx / 5xx 请求聚类</span>
+    </div>
+    <div class="table-wrap" id="table-errors"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>外链来源域 TOP10</h3>
+      <span class="meta">按 Referer 主域统计</span>
+    </div>
+    <div class="chart" id="chart-referers"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>爬虫流量趋势</h3>
+      <span class="meta">与真人请求对比，含占比</span>
+    </div>
+    <div class="chart" id="chart-bots"></div>
+  </section>
+
+  <section class="panel col-12">
+    <div class="panel-head">
+      <h3>爬虫 UA TOP10</h3>
+      <span class="meta">用于反爬策略与带宽治理</span>
+    </div>
+    <div class="table-wrap" id="table-bot-agents"></div>
+  </section>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if has_data %}
+<script src="{{ url_for('static', filename='js/content.js') }}"></script>
+{% endif %}
+{% endblock %}

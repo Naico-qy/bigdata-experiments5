@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}个性化推荐 · WebInsight{% endblock %}
+
+{% block content %}
+{% if not has_metrics %}
+<div class="empty">
+  <h2>推荐模型尚未训练</h2>
+  <p>请先在项目根目录执行：</p>
+  <p><code>python -m webinsight.recommend.train</code></p>
+  <p>训练完成后会生成 <code>metrics.json</code> 与 <code>recommendations.json</code>。</p>
+</div>
+{% else %}
+<div class="kpi-grid" id="rec-kpis"></div>
+
+<div class="grid">
+  <section class="panel col-7">
+    <div class="panel-head">
+      <h3>模型对比</h3>
+      <span class="meta">留出测试集，Top-10 排序指标</span>
+    </div>
+    <div class="table-wrap" id="table-models"></div>
+    <div class="note" id="models-note"></div>
+  </section>
+
+  <section class="panel col-5">
+    <div class="panel-head">
+      <h3>评分准确度 vs 排序质量</h3>
+      <span class="meta">RMSE 越低越好，NDCG 越高越好</span>
+    </div>
+    <div class="chart tall" id="chart-models"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>消融实验</h3>
+      <span class="meta">逐项加入改进后的指标变化</span>
+    </div>
+    <div class="chart tall" id="chart-ablation"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>ALS 训练收敛</h3>
+      <span class="meta">训练 / 验证 RMSE 随迭代轮次变化</span>
+    </div>
+    <div class="chart tall" id="chart-history"></div>
+  </section>
+
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>超参搜索</h3>
+      <span class="meta">验证集 RMSE 最优组合</span>
+    </div>
+    <div class="table-wrap" id="table-search"></div>
+  </section>
+
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>评分分布</h3>
+      <span class="meta">MovieLens 0.5–5.0 分</span>
+    </div>
+    <div class="chart" id="chart-rating-dist"></div>
+  </section>
+
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>年代分布</h3>
+      <span class="meta">按十年聚合片量</span>
+    </div>
+    <div class="chart" id="chart-decades"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>题材片量 TOP12</h3>
+      <span class="meta">多标签，单片可属多个题材</span>
+    </div>
+    <div class="chart" id="chart-genres"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>高分电影 TOP10</h3>
+      <span class="meta">评分人数 ≥ 50，贝叶斯修正</span>
+    </div>
+    <div class="table-wrap" id="table-top-rated"></div>
+  </section>
+
+  <section class="panel col-12">
+    <div class="panel-head">
+      <h3>实时推荐查询</h3>
+      <span class="meta" id="rec-meta">选择用户后展示 Top-N 电影与推荐理由</span>
+    </div>
+    <div class="user-panel" style="margin-top:10px">
+      <label for="user-select">用户</label>
+      <select id="user-select" style="min-width:200px"></select>
+      <label for="k-select">数量</label>
+      <select id="k-select">
+        <option value="5">Top 5</option>
+        <option value="10" selected>Top 10</option>
+        <option value="20">Top 20</option>
+      </select>
+      <button class="primary" id="rec-btn">生成推荐</button>
+      <span class="tag" id="tag-cold" style="display:none">冷启动用户</span>
+    </div>
+    <div class="note" id="rec-summary"></div>
+    <div class="rec-list" id="rec-list"></div>
+  </section>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if has_metrics %}
+<script src="{{ url_for('static', filename='js/recommend.js') }}"></script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}用户行为 · WebInsight{% endblock %}
+
+{% block content %}
+{% if not has_data %}
+<div class="empty">
+  <h2>尚未生成分析数据</h2>
+  <p>请先执行 <code>python -m webinsight.analytics</code> 生成 <code>analytics.json</code>。</p>
+</div>
+{% else %}
+<div class="kpi-grid" id="behavior-kpis"></div>
+
+<div class="grid">
+  <section class="panel col-8">
+    <div class="panel-head">
+      <h3>访问热力图（周 × 小时）</h3>
+      <span class="meta">颜色越亮代表该时段请求越集中</span>
+    </div>
+    <div class="chart tall" id="chart-heatmap"></div>
+  </section>
+
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>会话停留时长分布</h3>
+      <span class="meta">30 分钟不活跃即切分会话</span>
+    </div>
+    <div class="chart tall" id="chart-duration"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>访问转化漏斗</h3>
+      <span class="meta">会话口径逐层收敛</span>
+    </div>
+    <div class="chart" id="chart-funnel"></div>
+  </section>
+
+  <section class="panel col-6">
+    <div class="panel-head">
+      <h3>页面组流转桑基图</h3>
+      <span class="meta">同一会话内相邻两次页面访问</span>
+    </div>
+    <div class="chart" id="chart-sankey"></div>
+  </section>
+
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>会话页数分布</h3>
+      <span class="meta">单页会话即跳出</span>
+    </div>
+    <div class="chart" id="chart-pages-hist"></div>
+  </section>
+
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>跳出落地页 TOP8</h3>
+      <span class="meta">会话数越多说明入口体验待优化</span>
+    </div>
+    <div class="table-wrap" id="table-bounce"></div>
+  </section>
+
+  <section class="panel col-4">
+    <div class="panel-head">
+      <h3>每小时会话量</h3>
+      <span class="meta">与 PV 曲线对照看停留深度</span>
+    </div>
+    <div class="chart" id="chart-session-hours"></div>
+  </section>
+
+  <section class="panel col-12">
+    <div class="panel-head">
+      <h3>高活跃 IP TOP10</h3>
+      <span class="meta">可用于识别异常抓取与核心用户</span>
+    </div>
+    <div class="table-wrap" id="table-top-ips"></div>
+  </section>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if has_data %}
+<script src="{{ url_for('static', filename='js/behavior.js') }}"></script>
+{% endif %}
+{% endblock %}

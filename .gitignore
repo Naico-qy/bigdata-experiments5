@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 本地临时文件
+.tmp/
+
+# 原始数据：完整日志由生成器重建，压缩包不入库
+data/raw/weblog/access.log
+data/raw/*.zip
+data/processed/
+
+# 运行产物（analytics.json / metrics.json / db / figures …）
+output/
+
+# 实验报告、截图与报告构建脚本：随作业单独提交，不纳入仓库
+report/
+report_assets/
+scripts/screenshots.py
+scripts/make_architecture.py
+scripts/build_report.py
+实验五*.docx
+
+# 系统文件
+.DS_Store
+Thumbs.db
